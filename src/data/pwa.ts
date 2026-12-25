@@ -6,6 +6,8 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 let deferredPrompt: BeforeInstallPromptEvent | null = null
+let updateReg: ServiceWorkerRegistration | null = null
+let refreshing = false
 const listeners = new Set<() => void>()
 
 function notify() { listeners.forEach((l) => l()) }
@@ -21,9 +23,27 @@ export function canPromptInstall(): boolean {
   return !!deferredPrompt
 }
 
+export function hasAppUpdate(): boolean {
+  return !!updateReg?.waiting
+}
+
 export function subscribeInstallState(cb: () => void) {
   listeners.add(cb)
   return () => listeners.delete(cb)
+}
+
+export function setUpdateRegistration(reg: ServiceWorkerRegistration | null) {
+  updateReg = reg
+  notify()
+}
+
+export function applyAppUpdate() {
+  const waiting = updateReg?.waiting
+  if (waiting) {
+    waiting.postMessage({ type: 'SKIP_WAITING' })
+    return
+  }
+  window.location.reload()
 }
 
 export function initPwaInstallCapture() {
@@ -38,6 +58,14 @@ export function initPwaInstallCapture() {
     notify()
   })
   window.matchMedia('(display-mode: standalone)').addEventListener?.('change', notify)
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return
+      refreshing = true
+      window.location.reload()
+    })
+  }
 }
 
 export async function requestInstall(): Promise<InstallOutcome> {
