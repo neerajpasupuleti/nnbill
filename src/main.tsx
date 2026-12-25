@@ -45,12 +45,10 @@ function BootSplash() {
           key="boot-splash"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[9999] bg-[#FEE504] flex items-center justify-center pointer-events-none"
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[9999] bg-[#FEE504] pointer-events-none"
           aria-hidden="true"
-        >
-          <img src="/assets/websitelogo.png" alt="" className="w-[min(80vw,460px)] h-auto object-contain" />
-        </motion.div>
+        />
       )}
     </AnimatePresence>
   )
