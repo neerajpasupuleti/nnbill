@@ -36,7 +36,7 @@ function BootSplash() {
   const [visible, setVisible] = useState(true)
 
   useEffect(() => {
-    const t = window.setTimeout(() => setVisible(false), 650)
+    const t = window.setTimeout(() => setVisible(false), 900)
     return () => window.clearTimeout(t)
   }, [])
 
@@ -48,9 +48,11 @@ function BootSplash() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[9999] bg-[#FEE504] pointer-events-none"
+          className="fixed inset-0 z-[9999] bg-[#FEE504] flex items-center justify-center pointer-events-none"
           aria-hidden="true"
-        />
+        >
+          <img src="/assets/websitelogo.png" alt="NN BILL" className="w-[72vw] max-w-[360px] h-auto object-contain" />
+        </motion.div>
       )}
     </AnimatePresence>
   )

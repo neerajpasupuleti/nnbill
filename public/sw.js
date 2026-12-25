@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'nn-bill-v5';
+﻿const CACHE_NAME = 'nn-bill-v6';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE = [
   '/',
