@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'nn-bill-v6';
+﻿const CACHE_NAME = 'nn-bill-v7';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE = [
   '/',
@@ -7,11 +7,11 @@ const PRECACHE = [
   '/app/register',
   OFFLINE_URL,
   '/manifest.webmanifest',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/pwa-maskable-192x192.png',
-  '/pwa-maskable-512x512.png',
-  '/apple-touch-icon.png',
+  '/pwa-192x192-v2.png',
+  '/pwa-512x512-v2.png',
+  '/pwa-maskable-192x192-v2.png',
+  '/pwa-maskable-512x512-v2.png',
+  '/apple-touch-icon-v2.png',
   '/favicon-32x32.png',
   '/favicon.svg',
   '/assets/nnbilllogo.png',
