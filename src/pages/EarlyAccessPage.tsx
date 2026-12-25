@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles, Receipt, Package, Users, BarChart3, ChevronRight,
 import { Logo } from '../components/Logo'
 import { PhoneAppPreview } from '../components/phone/PhoneAppPreview'
 import { goTo } from '../data/routes'
+import { partners } from '../data/site'
 import { canPromptInstall, isIos, isSafari, isStandalone, requestInstall, subscribeInstallState } from '../data/pwa'
 
 const easeOut = [0.22, 1, 0.36, 1] as const
@@ -17,24 +18,41 @@ function useInstallAvailable() {
   return useSyncExternalStore(subscribeInstallState, () => canPromptInstall(), () => false)
 }
 
-function PreviewNav() {
+function PreviewNav({ isApp }: { isApp: boolean }) {
+  const row = [...partners, ...partners]
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#080808]/82 backdrop-blur-md border-b border-white/10">
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
-        <button onClick={() => goTo('/')} className="flex items-center gap-3 group" aria-label="Back to NN BILL home">
-          <Logo className="h-10 sm:h-11" />
-        </button>
-        <div className="flex items-center gap-3 sm:gap-5">
-          <button onClick={() => goTo('/')} className="hidden sm:inline font-display text-[11px] tracking-[0.16em] text-[#A3A3A3] hover:text-white transition-colors">HOME</button>
-          <button
-            onClick={() => { const el = document.getElementById('get-the-app'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
-            className="inline-flex items-center gap-2 bg-[#FFD600] px-4 sm:px-5 py-3 font-display text-[10px] sm:text-[11px] font-bold tracking-[0.14em] text-[#080808] hover:-translate-y-0.5 transition-transform"
-          >
-            GET EARLY ACCESS
-            <ArrowRight size={14} />
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B0B0B]/92 backdrop-blur-md border-b border-white/10 overflow-hidden">
+      {!isApp && (
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+          <button onClick={() => goTo('/')} className="flex items-center gap-3 group" aria-label="Back to NN BILL home">
+            <Logo className="h-10 sm:h-11" />
           </button>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <button onClick={() => goTo('/')} className="hidden sm:inline font-display text-[11px] tracking-[0.16em] text-[#A3A3A3] hover:text-white transition-colors">HOME</button>
+            <button
+              onClick={() => { const el = document.getElementById('get-the-app'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
+              className="inline-flex items-center gap-2 bg-[#FFD600] px-4 sm:px-5 py-3 font-display text-[10px] sm:text-[11px] font-bold tracking-[0.14em] text-[#080808] hover:-translate-y-0.5 transition-transform"
+            >
+              GET EARLY ACCESS
+              <ArrowRight size={14} />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
+
+      {isApp && (
+        <div className="relative h-[58px] flex items-center">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0B0B0B] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0B0B0B] to-transparent" />
+          <div className="marquee-track items-center">
+            {row.map((partner, i) => (
+              <div key={`${partner.name}-${i}`} className="mx-2 flex h-[38px] w-[120px] shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] px-3">
+                <img src={partner.logo} alt={partner.name} className="max-h-6 w-auto max-w-full object-contain" loading="eager" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </header>
   )
 }
@@ -45,6 +63,7 @@ export function EarlyAccessPage() {
   const [installMsg, setInstallMsg] = useState<{ kind: 'success' | 'info' | 'guide'; text: string } | null>(null)
   const [showGuide, setShowGuide] = useState(false)
   const [busy, setBusy] = useState(false)
+  const appView = installed
 
   useEffect(() => {
     const onInstalled = () => { setInstalled(true); setInstallMsg({ kind: 'success', text: 'NN BILL was installed successfully. You can launch it from your home screen or apps.' }) }
@@ -91,10 +110,10 @@ export function EarlyAccessPage() {
 
   return (
     <div className="bg-[#080808] text-white font-body min-h-screen overflow-x-hidden">
-      <PreviewNav />
+      <PreviewNav isApp={appView} />
 
       {/* HERO */}
-      <section className="relative pt-[92px] sm:pt-[128px] lg:pt-[140px] pb-10 sm:pb-20 lg:pb-24 overflow-hidden grain">
+      <section className={`relative overflow-hidden grain ${appView ? 'pt-[82px] pb-8' : 'pt-[92px] sm:pt-[128px] lg:pt-[140px] pb-10 sm:pb-20 lg:pb-24'}`}>
         <div className="pointer-events-none absolute top-[-8%] right-[-10%] h-[55vw] w-[55vw] max-h-[760px] max-w-[760px] rounded-full bg-[#FFD600] opacity-[0.07] blur-[120px]" />
         <div className="pointer-events-none absolute bottom-[5%] left-[-10%] h-[30vw] w-[30vw] max-w-[420px] rounded-full bg-[#FFD600] opacity-[0.04] blur-[100px]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFD600]/30 to-transparent" />
@@ -211,7 +230,7 @@ export function EarlyAccessPage() {
       </section>
 
       {/* GET THE APP CTA */}
-      <section id="get-the-app" className="relative bg-[#080808] py-10 sm:py-28 lg:py-32 overflow-hidden">
+      <section id="get-the-app" className={`relative bg-[#080808] overflow-hidden ${appView ? 'pt-2 pb-8' : 'py-10 sm:py-28 lg:py-32'}`}>
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] max-w-[900px] aspect-square rounded-full border border-white/[0.04]" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] max-w-[560px] aspect-square rounded-full border border-[#FFD600]/[0.08]" />
@@ -231,22 +250,24 @@ export function EarlyAccessPage() {
               </p>
             </div>
             <div className="lg:col-span-4 lg:pb-4">
-              <div className="bg-[#111111] border border-white/10 p-4 sm:p-8">
+              <div className={`${appView ? 'bg-transparent border-0 p-0' : 'bg-[#111111] border border-white/10 p-4 sm:p-8'}`}>
                 <p className="hidden lg:block font-display text-[10px] tracking-[0.24em] text-[#FFD600] mb-4">EARLY ACCESS</p>
                 <p className="hidden lg:block font-display text-[22px] sm:text-[26px] font-bold tracking-[-0.02em] text-white leading-tight">Be among the first to experience NN BILL.</p>
                 <p className="hidden lg:block mt-3 text-[14px] leading-[1.8] text-[#A3A3A3]">Join the NN BILL early access experience.</p>
                 <button
-                  onClick={handleGetApp}
+                  onClick={() => { if (appView) { goTo('/app/register'); return } handleGetApp() }}
                   disabled={busy}
                   className="group mt-0 lg:mt-7 w-full inline-flex items-center justify-center gap-3 bg-[#FFD600] px-6 py-4 font-display text-[12px] font-bold tracking-[0.16em] text-[#080808] transition-transform duration-300 hover:-translate-y-1 disabled:opacity-70 disabled:hover:translate-y-0"
                 >
-                  <Download size={16} className="shrink-0" />
-                  {busy ? 'OPENING INSTALL...' : installed ? 'OPEN APP' : 'GET THE APP'}
+                  {!appView && <Download size={16} className="shrink-0" />}
+                  {appView ? 'GET STARTED' : busy ? 'OPENING INSTALL...' : installed ? 'OPEN APP' : 'GET THE APP'}
                   {!busy && <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />}
                 </button>
-                <p className="hidden lg:block mt-4 text-[11px] text-[#777] text-center">
-                  {installed ? 'NN BILL is installed on this device.' : installAvailable ? 'Install NN BILL for a faster, app-like experience.' : 'Install NN BILL on your device in seconds.'}
-                </p>
+                {!appView && (
+                  <p className="hidden lg:block mt-4 text-[11px] text-[#777] text-center">
+                    {installed ? 'NN BILL is installed on this device.' : installAvailable ? 'Install NN BILL for a faster, app-like experience.' : 'Install NN BILL on your device in seconds.'}
+                  </p>
+                )}
 
                 {installMsg && (
                   <div className={`mt-4 rounded-lg border px-4 py-3 text-[13px] leading-[1.7] ${installMsg.kind === 'success' ? 'border-[#FFD600]/30 bg-[#FFD600]/[0.06] text-[#F5F5F0]' : 'border-white/10 bg-white/[0.03] text-[#D4D4D4]'}`}>
@@ -257,7 +278,7 @@ export function EarlyAccessPage() {
                   </div>
                 )}
 
-                {showGuide && !installed && (
+                {!appView && showGuide && !installed && (
                   <div className="mt-4 rounded-lg border border-white/10 bg-[#0C0C0C] p-4 sm:p-5">
                     <p className="font-display text-[10px] tracking-[0.2em] text-[#FFD600] mb-3">INSTALL NN BILL</p>
                     {ios ? (
@@ -278,27 +299,31 @@ export function EarlyAccessPage() {
                   </div>
                 )}
 
-                <button onClick={() => goTo('/app/login')} className="mt-4 w-full text-center font-display text-[11px] tracking-[0.12em] text-[#A3A3A3] hover:text-[#FFD600] transition-colors">
-                  Continue to sign in
-                </button>
+                {!appView && (
+                  <button onClick={() => goTo('/app/login')} className="mt-4 w-full text-center font-display text-[11px] tracking-[0.12em] text-[#A3A3A3] hover:text-[#FFD600] transition-colors">
+                    Continue to sign in
+                  </button>
+                )}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="bg-[#080808] border-t border-white/10 py-8">
-        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Logo className="h-9" />
-            <span className="hidden sm:inline text-white/15">|</span>
-            <p className="font-display text-[10px] tracking-[0.18em] text-[#666]"><span className="text-[#FFD600]">ONE PLATFORM.</span> EVERY BUSINESS.</p>
+      {!appView && (
+        <footer className="bg-[#080808] border-t border-white/10 py-8">
+          <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <Logo className="h-9" />
+              <span className="hidden sm:inline text-white/15">|</span>
+              <p className="font-display text-[10px] tracking-[0.18em] text-[#666]"><span className="text-[#FFD600]">ONE PLATFORM.</span> EVERY BUSINESS.</p>
+            </div>
+            <button onClick={() => goTo('/')} className="font-display text-[11px] tracking-[0.14em] text-[#A3A3A3] hover:text-[#FFD600] transition-colors inline-flex items-center gap-2">
+              Back to home <ChevronRight size={14} />
+            </button>
           </div>
-          <button onClick={() => goTo('/')} className="font-display text-[11px] tracking-[0.14em] text-[#A3A3A3] hover:text-[#FFD600] transition-colors inline-flex items-center gap-2">
-            Back to home <ChevronRight size={14} />
-          </button>
-        </div>
-      </footer>
+        </footer>
+      )}
     </div>
   )
 }
