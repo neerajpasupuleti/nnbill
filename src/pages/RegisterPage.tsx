@@ -22,7 +22,10 @@ export function RegisterPage() {
     setErrors(next)
     if (Object.keys(next).length) return
     setStatus('loading')
-    window.setTimeout(() => setStatus('done'), 700)
+    window.setTimeout(() => {
+      sessionStorage.setItem('nn_onboard_name', name.trim().split(/\s+/)[0] || 'there')
+      goTo('/app/onboarding', { replace: true })
+    }, 700)
   }
 
   const form = (

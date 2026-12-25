@@ -19,7 +19,12 @@ export function LoginPage() {
     setErrors(next)
     if (Object.keys(next).length) return
     setStatus('loading')
-    window.setTimeout(() => { setStatus('done'); setErrors({ form: 'Preview only — authentication is not connected yet.' }) }, 700)
+    window.setTimeout(() => {
+      const hint = email.split('@')[0]?.split(/[._-]/)[0] || 'there'
+      const pretty = hint ? hint.charAt(0).toUpperCase() + hint.slice(1) : 'there'
+      sessionStorage.setItem('nn_onboard_name', pretty)
+      goTo('/app/onboarding', { replace: true })
+    }, 700)
   }
 
   const form = (

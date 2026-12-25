@@ -3,12 +3,14 @@
   | { name: 'early-access' }
   | { name: 'login' }
   | { name: 'register' }
+  | { name: 'onboarding' }
 
 export function routeFromPath(pathname: string): Route {
   const p = pathname.replace(/\/+$/, '') || '/'
   if (p === '/early-access') return { name: 'early-access' }
-  if (p === '/app/login') return { name: 'login' }
-  if (p === '/app/register') return { name: 'register' }
+  if (p === '/app/login' || p === '/login') return { name: 'login' }
+  if (p === '/app/register' || p === '/register' || p === '/signup' || p === '/app/signup') return { name: 'register' }
+  if (p === '/app/onboarding' || p === '/onboarding') return { name: 'onboarding' }
   return { name: 'home' }
 }
 

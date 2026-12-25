@@ -6,6 +6,7 @@ import App from './App.tsx'
 import { EarlyAccessPage } from './pages/EarlyAccessPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { OnboardingPage } from './pages/OnboardingPage'
 import { routeFromPath, type Route } from './data/routes'
 
 function RouterApp() {
@@ -24,6 +25,7 @@ function RouterApp() {
   if (route.name === 'early-access') return <EarlyAccessPage />
   if (route.name === 'login') return <LoginPage />
   if (route.name === 'register') return <RegisterPage />
+  if (route.name === 'onboarding') return <OnboardingPage />
   return <App />
 }
 
