@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80">
+  <circle cx="42" cy="40" r="18" fill="none" stroke="#3B82F6" stroke-width="3" />
+  <circle cx="42" cy="40" r="8" fill="#FFD600" />
+  <text x="70" y="39" font-family="Space Grotesk, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1" fill="#FFFFFF">BLUE TOKAI</text>
+  <text x="70" y="56" font-family="Manrope, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="2.5" fill="#93C5FD">COFFEE ROASTERS</text>
+</svg>

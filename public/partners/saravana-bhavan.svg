@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80">
+  <circle cx="42" cy="40" r="17" fill="none" stroke="#C8102E" stroke-width="2.5" />
+  <text x="42" y="46" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFD600">SB</text>
+  <text x="68" y="39" font-family="Space Grotesk, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1" fill="#FFFFFF">SARAVANA</text>
+  <text x="68" y="57" font-family="Space Grotesk, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#EF4444">BHAVAN</text>
+</svg>
