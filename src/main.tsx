@@ -1,5 +1,6 @@
 ﻿import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { AnimatePresence, motion } from 'framer-motion'
 import './index.css'
 import './pwa-register'
 import App from './App.tsx'
@@ -29,8 +30,35 @@ function RouterApp() {
   return <App />
 }
 
+function BootSplash() {
+  const [visible, setVisible] = useState(true)
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setVisible(false), 650)
+    return () => window.clearTimeout(t)
+  }, [])
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          key="boot-splash"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[9999] bg-[#FEE504] flex items-center justify-center pointer-events-none"
+          aria-hidden="true"
+        >
+          <img src="/assets/websitelogo.png" alt="" className="w-[min(80vw,460px)] h-auto object-contain" />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <BootSplash />
     <RouterApp />
   </StrictMode>,
 )

@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'nn-bill-v1';
+﻿const CACHE_NAME = 'nn-bill-v3';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE = [
   '/',
@@ -13,6 +13,7 @@ const PRECACHE = [
   '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
   '/favicon-32x32.png',
+  '/favicon.svg',
   '/assets/nnbilllogo.png',
   '/assets/websitelogo.png'
 ];
