@@ -45,7 +45,7 @@
           <rect x="250" y="210" width="220" height="180" rx="14" fill="url(#grid)" />
           <rect x="250" y="210" width="220" height="38" rx="14" fill="#191919" />
           <rect x="250" y="234" width="220" height="14" fill="#191919" />
-          <image href="/assets/nnbilllogo.png" x="276" y="215" width="28" height="28" preserveAspectRatio="xMidYMid meet" />
+          <image href="/assets/faviconlogo.jpeg" x="276" y="215" width="28" height="28" preserveAspectRatio="xMidYMid meet" />
           <circle cx="448" cy="229" r="4" fill="#3D3D3D" />
           <circle cx="436" cy="229" r="4" fill="#3D3D3D" />
           {/* chart */}
