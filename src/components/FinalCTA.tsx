@@ -54,7 +54,7 @@ export function FinalCTA() {
   return (
     <section id="early-access" className="relative bg-[#FFD600] text-[#080808] py-24 sm:py-32 lg:py-40 overflow-hidden">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <img src="/assets/faviconlogo.jpeg" alt="" className="absolute -right-20 -top-20 w-[28vw] max-w-[420px] opacity-[0.05] select-none" />
+        <img src="/assets/nnbilllogo.png" alt="" className="absolute -right-20 -top-20 w-[28vw] max-w-[420px] opacity-[0.05] select-none" />
         <div className="absolute left-0 bottom-0 w-full h-px bg-[#080808]/10" />
       </div>
 

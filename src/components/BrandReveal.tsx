@@ -66,7 +66,7 @@ export function BrandReveal() {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="mt-10 flex items-center gap-5"
             >
-              <img src="/assets/faviconlogo.jpeg" alt="NN BILL" className="h-16 w-auto object-contain" />
+              <img src="/assets/nnbilllogo.png" alt="NN BILL" className="h-16 w-auto object-contain" />
               <div className="h-px flex-1 max-w-[160px] bg-[#080808]/20" />
               <p className="font-display text-[11px] tracking-[0.22em] text-[#080808]/60 uppercase">A new way to manage</p>
             </motion.div>
@@ -135,7 +135,7 @@ function BrandOrbit() {
         </g>
 
         {/* center mark */}
-        <image href="/assets/faviconlogo.jpeg" x="152" y="156" width="96" height="96" preserveAspectRatio="xMidYMid meet" />
+        <image href="/assets/nnbilllogo.png" x="152" y="156" width="96" height="96" preserveAspectRatio="xMidYMid meet" />
 
         {/* nodes */}
         {items.map((it) => {

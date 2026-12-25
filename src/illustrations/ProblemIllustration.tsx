@@ -117,7 +117,7 @@ export function ProblemIllustration() {
           >
             <div>
               <div className="flex items-center justify-between mb-5">
-                <img src="/assets/faviconlogo.jpeg" alt="NN BILL" className="h-7 w-auto object-contain" />
+                <img src="/assets/nnbilllogo.png" alt="NN BILL" className="h-7 w-auto object-contain" />
                 <span className="font-display text-[10px] tracking-[0.1em] text-[#080808] border border-[#080808]/30 px-2 py-1 font-bold">ADAPTS TO YOU</span>
               </div>
               <div className="space-y-3">

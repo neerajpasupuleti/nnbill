@@ -160,7 +160,7 @@ export function AdaptiveEngine() {
             <div className="relative border border-white/10 bg-[#111111] p-4 sm:p-6 lg:p-8 min-h-[520px]">
               <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
                 <div className="flex items-center gap-3">
-                  <img src="/assets/faviconlogo.jpeg" alt="NN BILL" className="h-7 w-auto object-contain" />
+                  <img src="/assets/nnbilllogo.png" alt="NN BILL" className="h-7 w-auto object-contain" />
                   <span className="font-display text-[11px] tracking-[0.2em] text-[#A3A3A3]">WORKSPACE PREVIEW</span>
                 </div>
                 <span className="font-display text-[10px] tracking-[0.14em] text-[#FFD600]/80 border border-[#FFD600]/30 px-3 py-1.5">CONCEPT PREVIEW</span>

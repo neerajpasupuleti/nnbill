@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { partners } from '../data/site'
 
 export function PartnerMarquee() {
@@ -26,7 +26,7 @@ export function PartnerMarquee() {
             </h2>
           </div>
           <p className="max-w-[360px] text-[14px] leading-[1.8] text-[#A3A3A3]">
-            From grocery aisles to neighbourhood cafÃ©s and kitchens â€” retail, restaurant and delivery brands that inspire how NN Bill is being shaped.
+            From grocery aisles to neighbourhood cafés and kitchens — retail, restaurant and delivery brands that inspire how NN Bill is being shaped.
           </p>
         </motion.div>
       </div>
@@ -45,7 +45,7 @@ export function PartnerMarquee() {
       </div>
 
       <p className="mx-auto mt-8 max-w-[1600px] px-5 text-[11px] tracking-[0.08em] text-white/25 sm:px-8 lg:px-12">
-        Illustrative showcase of brands that inspire our platform â€” not official partners or endorsements.
+        Illustrative showcase of brands that inspire our platform — not official partners or endorsements.
       </p>
     </section>
   )

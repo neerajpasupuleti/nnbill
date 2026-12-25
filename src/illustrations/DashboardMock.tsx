@@ -48,7 +48,7 @@ export function DashboardMock() {
           </div>
           <div className="hidden sm:flex items-center gap-2 rounded-full bg-[#080808]/[0.04] px-4 py-2 font-display text-[10px] tracking-[0.16em] text-[#080808]/45">
             <span className="h-1.5 w-1.5 rounded-full bg-[#22A06A]" />
-            <img src="/assets/faviconlogo.jpeg" alt="NN BILL" className="h-5 w-auto object-contain" />
+            <img src="/assets/nnbilllogo.png" alt="NN BILL" className="h-5 w-auto object-contain" />
             WORKSPACE
           </div>
           <div className="font-display text-[10px] tracking-[0.14em] text-[#080808]/35">CONCEPT</div>
@@ -58,7 +58,7 @@ export function DashboardMock() {
           {/* sidebar */}
           <div className="hidden lg:flex flex-col border-r border-[#080808]/10 bg-[#080808] text-white p-5">
             <div className="mb-10 px-2">
-              <img src="/assets/faviconlogo.jpeg" alt="NN BILL" className="h-9 w-auto object-contain" />
+              <img src="/assets/nnbilllogo.png" alt="NN BILL" className="h-9 w-auto object-contain" />
             </div>
             <nav className="space-y-1 flex-1">
               {[
@@ -211,7 +211,7 @@ export function DashboardMock() {
           <div className="bg-[#F7F7F3] p-4 min-h-[420px]">
             <div className="flex items-center justify-between mb-5">
               <div>
-                <img src="/assets/faviconlogo.jpeg" alt="NN BILL" className="h-6 w-auto object-contain mb-1" />
+                <img src="/assets/nnbilllogo.png" alt="NN BILL" className="h-6 w-auto object-contain mb-1" />
                 <p className="font-display text-[16px] font-bold text-[#080808]">Today</p>
               </div>
               <div className="h-8 w-8 rounded-full bg-[#FFD600] flex items-center justify-center font-display text-[11px] font-bold text-[#080808]">N</div>

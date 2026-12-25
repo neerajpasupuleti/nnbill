@@ -2,7 +2,7 @@
   return (
     <span className={`inline-flex items-center justify-center shrink-0 ${className}`}>
       <img
-        src="/assets/faviconlogo.jpeg"
+        src="/assets/nnbilllogo.png"
         alt="NN BILL"
         className="h-full w-auto max-w-full object-contain"
       />
