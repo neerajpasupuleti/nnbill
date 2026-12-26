@@ -6,6 +6,9 @@ import {
 } from 'lucide-react'
 import { Logo } from '../components/Logo'
 import { goTo } from '../data/routes'
+import { copyForLanguage, type OnboardingCopy } from '../data/i18n'
+import { optionsForLanguage, type OptionLabels } from '../data/i18nOptions'
+import { getSelectedLanguage } from './LanguageSelectPage'
 
 type BizKey = 'restaurant' | 'retail' | 'grocery' | 'salon' | 'services' | 'other'
 type GoalKey = 'billing' | 'inventory' | 'customers' | 'insights'
@@ -109,6 +112,8 @@ export function OnboardingPage() {
   const name = useMemo(() => {
     try { return sessionStorage.getItem('nn_onboard_name') || 'there' } catch { return 'there' }
   }, [])
+  const t = useMemo(() => copyForLanguage(getSelectedLanguage()), [])
+  const o = useMemo(() => optionsForLanguage(getSelectedLanguage()), [])
 
   const total = 6
   const bizMeta = businessTypes.find((b) => b.key === biz) ?? businessTypes[5]
@@ -146,14 +151,14 @@ export function OnboardingPage() {
       <header className="relative z-10 flex items-center justify-between px-5 sm:px-8 lg:px-12 h-[72px] border-b border-white/[0.06]">
         <button onClick={() => goTo('/')} aria-label="NN BILL home"><Logo className="h-9 sm:h-10" /></button>
         <div className="flex items-center gap-4 sm:gap-6">
-          <span className="hidden sm:inline font-display text-[10px] tracking-[0.2em] text-white/35">PERSONALIZE YOUR WORKSPACE</span>
-          <button onClick={finish} className="font-display text-[11px] tracking-[0.14em] text-[#A3A3A3] hover:text-[#FFD600] transition-colors">Skip for now</button>
+          <span className="hidden sm:inline font-display text-[10px] tracking-[0.2em] text-white/35">{t.personalize}</span>
+          <button onClick={finish} className="font-display text-[11px] tracking-[0.14em] text-[#A3A3A3] hover:text-[#FFD600] transition-colors">{t.skip}</button>
         </div>
       </header>
 
       <div className="relative z-10 mx-auto max-w-[1120px] px-5 sm:px-8 lg:px-12 pt-8 sm:pt-10">
         <div className="flex items-center justify-between gap-4 mb-3">
-          <p className="font-display text-[10px] tracking-[0.22em] text-[#A3A3A3]">STEP <span className="text-[#FFD600]">{step + 1}</span> / {total}</p>
+          <p className="font-display text-[10px] tracking-[0.22em] text-[#A3A3A3]">{t.step} <span className="text-[#FFD600]">{step + 1}</span> / {total}</p>
           <p className="font-display text-[10px] tracking-[0.18em] text-white/30">{Math.round(((step + 1) / total) * 100)}%</p>
         </div>
         <div className="h-[3px] w-full bg-white/[0.06] rounded-full overflow-hidden">
@@ -172,12 +177,12 @@ export function OnboardingPage() {
               exit={{ opacity: 0, x: dir * -40 }}
               transition={{ duration: 0.45, ease }}
             >
-              {step === 0 && <StepWelcome name={name} onNext={() => go(1)} />}
-              {step === 1 && <StepBusiness value={biz} onChange={setBiz} />}
-              {step === 2 && <StepGoals value={pickedGoals} onToggle={toggleGoal} />}
-              {step === 3 && <StepWorkflow flow={flow} bizLabel={bizMeta.label} />}
-              {step === 4 && <StepSize value={size} onChange={setSize} />}
-              {step === 5 && <StepReady name={name} biz={bizMeta} goals={pickedGoals} size={size} onFinish={finish} />}
+              {step === 0 && <StepWelcome name={name} onNext={() => go(1)} t={t} o={o} />}
+              {step === 1 && <StepBusiness value={biz} onChange={setBiz} t={t} o={o} />}
+              {step === 2 && <StepGoals value={pickedGoals} onToggle={toggleGoal} t={t} o={o} />}
+              {step === 3 && <StepWorkflow flow={flow} bizKey={biz ?? 'other'} bizLabel={o.business[biz ?? 'other'].label} t={t} o={o} />}
+              {step === 4 && <StepSize value={size} onChange={setSize} t={t} o={o} />}
+              {step === 5 && <StepReady name={name} bizKey={biz ?? 'other'} goals={pickedGoals} size={size} onFinish={finish} t={t} o={o} />}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -185,7 +190,7 @@ export function OnboardingPage() {
         {step > 0 && (
           <div className="mt-10 sm:mt-14 flex items-center justify-between gap-4 pt-6 border-t border-white/[0.06]">
             <button onClick={() => go(step - 1)} className="inline-flex items-center gap-2 font-display text-[11px] tracking-[0.14em] text-[#A3A3A3] hover:text-white transition-colors">
-              <ArrowLeft size={14} /> BACK
+              <ArrowLeft size={14} /> {t.back}
             </button>
             {step < 5 ? (
               <button
@@ -193,11 +198,11 @@ export function OnboardingPage() {
                 disabled={!canNext()}
                 className="group inline-flex items-center gap-3 bg-[#FFD600] px-7 py-4 font-display text-[12px] font-bold tracking-[0.16em] text-[#080808] transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-35 disabled:hover:translate-y-0"
               >
-                CONTINUE <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                {t.continue} <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
               </button>
             ) : (
               <button onClick={finish} className="group inline-flex items-center gap-3 bg-[#FFD600] px-7 py-4 font-display text-[12px] font-bold tracking-[0.16em] text-[#080808] transition-all duration-300 hover:-translate-y-0.5">
-                ENTER NN BILL <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                {t.enterApp} <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
               </button>
             )}
           </div>
@@ -206,32 +211,32 @@ export function OnboardingPage() {
     </div>
   )
 }
-function StepWelcome({ name, onNext }: { name: string; onNext: () => void }) {
+function StepWelcome({ name, onNext, t, o }: { name: string; onNext: () => void; t: OnboardingCopy; o: OptionLabels }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[60vh]">
       <div className="lg:col-span-7">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#FFD600]/20 bg-[#FFD600]/[0.06] px-3 py-1.5 mb-8">
           <span className="h-1.5 w-1.5 rounded-full bg-[#FFD600]" />
-          <span className="font-display text-[10px] tracking-[0.18em] text-[#FFD600] uppercase">Welcome to NN BILL</span>
+          <span className="font-display text-[10px] tracking-[0.18em] text-[#FFD600] uppercase">{t.welcomeBadge}</span>
         </div>
         <h1 className="font-display font-bold leading-[0.9] tracking-[-0.045em] text-[clamp(40px,7vw,96px)]">
-          <span className="block text-white">WELCOME,</span>
+          <span className="block text-white">{t.welcomeTitle}</span>
           <span className="block text-[#FFD600]">{name.toUpperCase()}.</span>
         </h1>
         <p className="mt-7 max-w-[560px] text-[17px] sm:text-[19px] leading-[1.9] text-[#A3A3A3]">
-          Let&apos;s set up NN BILL around <span className="text-white">your</span> business. A few quick questions and we&apos;ll shape a workspace that fits the way you work.
+          {t.welcomeDesc}
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-6">
           <button onClick={onNext} className="group inline-flex items-center gap-3 bg-[#FFD600] px-8 py-4 font-display text-[12px] font-bold tracking-[0.16em] text-[#080808] transition-transform duration-300 hover:-translate-y-1">
-            LET&apos;S PERSONALIZE
+            {t.letsPersonalize}
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
           </button>
-          <span className="inline-flex items-center gap-2 font-display text-[10px] tracking-[0.16em] text-white/35"><Clock size={13} /> TAKES UNDER A MINUTE</span>
+          <span className="inline-flex items-center gap-2 font-display text-[10px] tracking-[0.16em] text-white/35"><Clock size={13} /> {t.takesUnderMinute}</span>
         </div>
         <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
-          {['Built around you', 'No setup headache', 'Change anytime'].map((t) => (
-            <span key={t} className="inline-flex items-center gap-2 text-[13px] text-white/55">
-              <span className="h-4 w-4 rounded-full bg-[#FFD600]/10 text-[#FFD600] flex items-center justify-center"><Check size={9} /></span>{t}
+          {t.perks.map((perk) => (
+            <span key={perk} className="inline-flex items-center gap-2 text-[13px] text-white/55">
+              <span className="h-4 w-4 rounded-full bg-[#FFD600]/10 text-[#FFD600] flex items-center justify-center"><Check size={9} /></span>{perk}
             </span>
           ))}
         </div>
@@ -243,13 +248,13 @@ function StepWelcome({ name, onNext }: { name: string; onNext: () => void }) {
           <div className="relative rounded-2xl border border-white/10 bg-[#111] p-6 sm:p-7 shadow-2xl">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <p className="font-display text-[9px] tracking-[0.18em] text-white/35">YOUR WORKSPACE</p>
-                <p className="font-display text-[18px] font-bold text-white mt-1">Good morning, {name}</p>
+                <p className="font-display text-[9px] tracking-[0.18em] text-white/35">{t.yourWorkspace}</p>
+                <p className="font-display text-[18px] font-bold text-white mt-1">{t.goodMorning} {name}</p>
               </div>
               <span className="h-10 w-10 rounded-full bg-[#FFD600] text-[#080808] flex items-center justify-center font-display text-[13px] font-bold">{name.charAt(0).toUpperCase()}</span>
             </div>
             <div className="grid grid-cols-2 gap-3 mb-4">
-              {[{ l: "Today's sales", v: '₹12,480', c: true }, { l: 'Bills made', v: '24', c: false }].map((s) => (
+              {[{ l: t.todaysSales, v: '₹12,480', c: true }, { l: t.billsMade, v: '24', c: false }].map((s) => (
                 <div key={s.l} className="rounded-xl bg-[#0A0A0A] border border-white/[0.06] p-4">
                   <p className="text-[9px] tracking-[0.12em] text-white/35 font-display uppercase">{s.l}</p>
                   <p className={`mt-2 font-display text-[22px] font-bold ${s.c ? 'text-[#FFD600]' : 'text-white'}`}>{s.v}</p>
@@ -258,7 +263,7 @@ function StepWelcome({ name, onNext }: { name: string; onNext: () => void }) {
             </div>
             <div className="rounded-xl bg-[#0A0A0A] border border-white/[0.06] p-4">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-[9px] tracking-[0.12em] text-white/35 font-display uppercase">This week</p>
+                <p className="text-[9px] tracking-[0.12em] text-white/35 font-display uppercase">{t.thisWeek}</p>
                 <span className="text-[10px] text-[#FFD600]">+24%</span>
               </div>
               <div className="flex items-end gap-2 h-[56px]">
@@ -269,7 +274,7 @@ function StepWelcome({ name, onNext }: { name: string; onNext: () => void }) {
             </div>
             <div className="mt-4 flex items-center gap-2 text-[11px] text-white/45">
               <Sparkles size={13} className="text-[#FFD600]" />
-              <span>A preview of what your NN BILL can look like.</span>
+              <span>{t.previewLine}</span>
             </div>
           </div>
         </div>
@@ -277,15 +282,15 @@ function StepWelcome({ name, onNext }: { name: string; onNext: () => void }) {
     </div>
   )
 }
-function StepBusiness({ value, onChange }: { value: BizKey | null; onChange: (v: BizKey) => void }) {
+function StepBusiness({ value, onChange, t, o }: { value: BizKey | null; onChange: (v: BizKey) => void; t: OnboardingCopy; o: OptionLabels }) {
   return (
     <div>
-      <p className="font-display text-[11px] tracking-[0.22em] text-[#FFD600] mb-4">YOUR BUSINESS</p>
+      <p className="font-display text-[11px] tracking-[0.22em] text-[#FFD600] mb-4">{t.yourBusiness}</p>
       <h2 className="font-display font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(32px,5.5vw,68px)] text-white max-w-[820px]">
-        What kind of business do you run?
+        {t.businessTitle}
       </h2>
       <p className="mt-5 max-w-[620px] text-[16px] sm:text-[17px] leading-[1.9] text-[#A3A3A3]">
-        NN BILL adapts to your world. Pick the one closest to you - you can always change this later.
+        {t.businessDesc}
       </p>
 
       <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -306,8 +311,8 @@ function StepBusiness({ value, onChange }: { value: BizKey | null; onChange: (v:
                   {active && <Check size={11} strokeWidth={3} />}
                 </span>
               </div>
-              <p className="mt-5 font-display text-[18px] font-bold tracking-[-0.01em] text-white">{b.label}</p>
-              <p className="mt-1.5 text-[13px] leading-[1.7] text-[#A3A3A3]">{b.desc}</p>
+              <p className="mt-5 font-display text-[18px] font-bold tracking-[-0.01em] text-white">{o.business[b.key].label}</p>
+              <p className="mt-1.5 text-[13px] leading-[1.7] text-[#A3A3A3]">{o.business[b.key].desc}</p>
             </button>
           )
         })}
@@ -316,15 +321,15 @@ function StepBusiness({ value, onChange }: { value: BizKey | null; onChange: (v:
   )
 }
 
-function StepGoals({ value, onToggle }: { value: GoalKey[]; onToggle: (k: GoalKey) => void }) {
+function StepGoals({ value, onToggle, t, o }: { value: GoalKey[]; onToggle: (k: GoalKey) => void; t: OnboardingCopy; o: OptionLabels }) {
   return (
     <div>
-      <p className="font-display text-[11px] tracking-[0.22em] text-[#FFD600] mb-4">YOUR PRIORITIES</p>
+      <p className="font-display text-[11px] tracking-[0.22em] text-[#FFD600] mb-4">{t.yourPriorities}</p>
       <h2 className="font-display font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(32px,5.5vw,68px)] text-white max-w-[860px]">
-        What matters most to you?
+        {t.goalsTitle}
       </h2>
       <p className="mt-5 max-w-[620px] text-[16px] sm:text-[17px] leading-[1.9] text-[#A3A3A3]">
-        Pick up to three. We&apos;ll highlight what helps you most - your workspace stays fully flexible.
+        {t.goalsDesc}
       </p>
 
       <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-[900px]">
@@ -342,35 +347,37 @@ function StepGoals({ value, onToggle }: { value: GoalKey[]; onToggle: (k: GoalKe
               </span>
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-3">
-                  <p className="font-display text-[18px] font-bold tracking-[-0.01em] text-white">{g.label}</p>
+                  <p className="font-display text-[18px] font-bold tracking-[-0.01em] text-white">{o.goals[g.key].label}</p>
                   <span className={`mt-1 h-5 w-5 rounded-full border flex items-center justify-center shrink-0 transition-all ${active ? 'border-[#FFD600] bg-[#FFD600] text-[#080808]' : 'border-white/20'}`}>
                     {active && <Check size={11} strokeWidth={3} />}
                   </span>
                 </div>
-                <p className="mt-1.5 text-[13px] leading-[1.7] text-[#A3A3A3]">{g.desc}</p>
+                <p className="mt-1.5 text-[13px] leading-[1.7] text-[#A3A3A3]">{o.goals[g.key].desc}</p>
               </div>
             </button>
           )
         })}
       </div>
-      <p className="mt-5 font-display text-[10px] tracking-[0.16em] text-white/30">{value.length}/3 SELECTED</p>
+      <p className="mt-5 font-display text-[10px] tracking-[0.16em] text-white/30">{value.length}/3 {t.selected}</p>
     </div>
   )
 }
-function StepWorkflow({ flow, bizLabel }: { flow: { title: string; steps: { icon: typeof Receipt; label: string; note: string }[]; summary: string }; bizLabel: string }) {
+function StepWorkflow({ flow, bizKey, bizLabel, t, o }: { flow: { title: string; steps: { icon: typeof Receipt; label: string; note: string }[]; summary: string }; bizKey: BizKey; bizLabel: string; t: OnboardingCopy; o: OptionLabels }) {
+  const bizKeyForFlow = bizKey
+  const stepLabels = o.workflowStepLabels[bizKeyForFlow]
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <div className="lg:col-span-5">
-        <p className="font-display text-[11px] tracking-[0.22em] text-[#FFD600] mb-4">YOUR WORKFLOW</p>
+        <p className="font-display text-[11px] tracking-[0.22em] text-[#FFD600] mb-4">{t.yourWorkflow}</p>
         <h2 className="font-display font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(32px,5vw,62px)] text-white">
-          {flow.title}
+          {o.workflowTitles[bizKeyForFlow]}
         </h2>
         <p className="mt-5 max-w-[480px] text-[16px] sm:text-[17px] leading-[1.9] text-[#A3A3A3]">
-          {flow.summary}
+          {o.workflowSummaries[bizKeyForFlow]}
         </p>
         <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
           <span className="h-1.5 w-1.5 rounded-full bg-[#FFD600]" />
-          <span className="font-display text-[10px] tracking-[0.16em] text-white/60 uppercase">Tailored for {bizLabel}</span>
+          <span className="font-display text-[10px] tracking-[0.16em] text-white/60 uppercase">{t.tailoredFor} {bizLabel}</span>
         </div>
 
         <div className="mt-10 space-y-4 hidden lg:block">
@@ -394,10 +401,10 @@ function StepWorkflow({ flow, bizLabel }: { flow: { title: string; steps: { icon
         <div className="relative rounded-2xl border border-white/10 bg-[#111] p-5 sm:p-7">
           <div className="flex items-center justify-between mb-6 pb-5 border-b border-white/[0.06]">
             <div>
-              <p className="font-display text-[9px] tracking-[0.18em] text-white/35 uppercase">How NN BILL flows</p>
-              <p className="font-display text-[16px] font-bold text-white mt-1">A day on NN BILL</p>
+              <p className="font-display text-[9px] tracking-[0.18em] text-white/35 uppercase">{t.howItFlows}</p>
+              <p className="font-display text-[16px] font-bold text-white mt-1">{t.aDayOn}</p>
             </div>
-            <span className="text-[10px] px-2.5 py-1 rounded-full bg-[#FFD600]/10 text-[#FFD600] font-display tracking-[0.1em]">LIVE PREVIEW</span>
+            <span className="text-[10px] px-2.5 py-1 rounded-full bg-[#FFD600]/10 text-[#FFD600] font-display tracking-[0.1em]">{t.livePreview}</span>
           </div>
 
           <div className="space-y-0">
@@ -414,7 +421,7 @@ function StepWorkflow({ flow, bizLabel }: { flow: { title: string; steps: { icon
                   </div>
                   <div className={`pb-6 ${last ? 'pb-0' : ''} pt-1 min-w-0`}>
                     <div className="flex items-center gap-3">
-                      <p className="font-display text-[15px] sm:text-[16px] font-bold text-white">{s.label}</p>
+                      <p className="font-display text-[15px] sm:text-[16px] font-bold text-white">{stepLabels[i] || s.label}</p>
                       <span className="font-display text-[9px] tracking-[0.14em] text-white/25">0{i + 1}</span>
                     </div>
                     <p className="mt-1.5 text-[13px] leading-[1.75] text-[#A3A3A3]">{s.note}</p>
@@ -427,7 +434,7 @@ function StepWorkflow({ flow, bizLabel }: { flow: { title: string; steps: { icon
           <div className="mt-6 pt-5 border-t border-white/[0.06] flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-[12px] text-white/50">
               <CheckCircle2 size={14} className="text-[#FFD600]" />
-              <span>All connected. All in one place.</span>
+              <span>{t.allConnected}</span>
             </div>
             <span className="font-display text-[10px] tracking-[0.14em] text-[#FFD600]">NN BILL</span>
           </div>
@@ -436,15 +443,15 @@ function StepWorkflow({ flow, bizLabel }: { flow: { title: string; steps: { icon
     </div>
   )
 }
-function StepSize({ value, onChange }: { value: SizeKey | null; onChange: (v: SizeKey) => void }) {
+function StepSize({ value, onChange, t, o }: { value: SizeKey | null; onChange: (v: SizeKey) => void; t: OnboardingCopy; o: OptionLabels }) {
   return (
     <div className="max-w-[900px]">
-      <p className="font-display text-[11px] tracking-[0.22em] text-[#FFD600] mb-4">YOUR TEAM</p>
+      <p className="font-display text-[11px] tracking-[0.22em] text-[#FFD600] mb-4">{t.yourTeam}</p>
       <h2 className="font-display font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(32px,5.5vw,68px)] text-white">
-        How big is your operation?
+        {t.sizeTitle}
       </h2>
       <p className="mt-5 max-w-[620px] text-[16px] sm:text-[17px] leading-[1.9] text-[#A3A3A3]">
-        This helps NN BILL feel right from day one - whether you&apos;re solo or running a crew.
+        {t.sizeDesc}
       </p>
 
       <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -457,8 +464,8 @@ function StepSize({ value, onChange }: { value: SizeKey | null; onChange: (v: Si
               className={`group flex items-center justify-between gap-4 text-left rounded-2xl border p-6 transition-all duration-300 ${active ? 'border-[#FFD600] bg-[#FFD600]/[0.06] shadow-[0_0_0_1px_#FFD600]' : 'border-white/10 bg-[#111] hover:border-white/25 hover:-translate-y-0.5'}`}
             >
               <div>
-                <p className="font-display text-[22px] sm:text-[24px] font-bold tracking-[-0.01em] text-white">{s.label}</p>
-                <p className="mt-1.5 text-[13px] leading-[1.7] text-[#A3A3A3]">{s.desc}</p>
+                <p className="font-display text-[22px] sm:text-[24px] font-bold tracking-[-0.01em] text-white">{o.sizes[s.key].label}</p>
+                <p className="mt-1.5 text-[13px] leading-[1.7] text-[#A3A3A3]">{o.sizes[s.key].desc}</p>
               </div>
               <span className={`h-6 w-6 rounded-full border flex items-center justify-center shrink-0 transition-all ${active ? 'border-[#FFD600] bg-[#FFD600] text-[#080808]' : 'border-white/20'}`}>
                 {active && <Check size={12} strokeWidth={3} />}
@@ -471,37 +478,37 @@ function StepSize({ value, onChange }: { value: SizeKey | null; onChange: (v: Si
       <div className="mt-10 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 sm:p-6 flex items-start gap-4">
         <span className="h-10 w-10 rounded-xl bg-[#FFD600]/10 text-[#FFD600] flex items-center justify-center shrink-0"><Sparkles size={18} /></span>
         <div>
-          <p className="font-display text-[14px] font-bold text-white">Built to grow with you</p>
-          <p className="mt-1 text-[13px] leading-[1.8] text-[#A3A3A3]">Start simple. Add team members, locations, and tools whenever you&apos;re ready - NN BILL scales without getting in your way.</p>
+          <p className="font-display text-[14px] font-bold text-white">{t.builtToGrow}</p>
+          <p className="mt-1 text-[13px] leading-[1.8] text-[#A3A3A3]">{t.builtToGrowDesc}</p>
         </div>
       </div>
     </div>
   )
 }
 
-function StepReady({ name, biz, goals, size, onFinish }: { name: string; biz: { label: string; example: string }; goals: GoalKey[]; size: SizeKey | null; onFinish: () => void }) {
-  const goalLabels: Record<GoalKey, string> = { billing: 'Faster billing', inventory: 'Stock control', customers: 'Customer relationships', insights: 'Business insights' }
-  const sizeLabels: Record<SizeKey, string> = { solo: 'Solo', small: '2-5 people', growing: '6-20 people', multi: '20+ / multi-location' }
-  const picks = goals.length ? goals.map((g) => goalLabels[g]) : ['A flexible workspace']
+function StepReady({ name, bizKey, goals, size, onFinish, t, o }: { name: string; bizKey: BizKey; goals: GoalKey[]; size: SizeKey | null; onFinish: () => void; t: OnboardingCopy; o: OptionLabels }) {
+  const goalLabels = o.goalSummary
+  const sizeLabels = o.sizeSummary
+  const picks = goals.length ? goals.map((g) => goalLabels[g]) : [t.adaptsToYou]
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[55vh]">
       <div className="lg:col-span-7">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#FFD600]/20 bg-[#FFD600]/[0.06] px-3 py-1.5 mb-8">
           <CheckCircle2 size={14} className="text-[#FFD600]" />
-          <span className="font-display text-[10px] tracking-[0.18em] text-[#FFD600] uppercase">Your workspace is ready</span>
+          <span className="font-display text-[10px] tracking-[0.18em] text-[#FFD600] uppercase">{t.readyBadge}</span>
         </div>
         <h2 className="font-display font-bold leading-[0.9] tracking-[-0.045em] text-[clamp(38px,6.5vw,90px)]">
-          <span className="block text-white">YOU&apos;RE ALL</span>
-          <span className="block text-[#FFD600]">SET, {name.toUpperCase()}.</span>
+          <span className="block text-white">{t.allSet}</span>
+          <span className="block text-[#FFD600]">{name.toUpperCase()}.</span>
         </h2>
         <p className="mt-7 max-w-[560px] text-[17px] sm:text-[18px] leading-[1.9] text-[#A3A3A3]">
-          NN BILL is shaping itself around <span className="text-white">{biz.example}</span>. Here&apos;s the workspace we&apos;ve lined up for you.
+          {t.readyDesc}
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#FFD600]/30 bg-[#FFD600]/[0.08] px-4 py-2 font-display text-[11px] tracking-[0.06em] text-[#FFD600]">
-            <Store size={13} /> {biz.label}
+            <Store size={13} /> {o.business[bizKey].label}
           </span>
           {picks.map((p) => (
             <span key={p} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 font-display text-[11px] tracking-[0.04em] text-white/80">
@@ -517,22 +524,22 @@ function StepReady({ name, biz, goals, size, onFinish }: { name: string; biz: { 
 
         <div className="mt-10">
           <button onClick={onFinish} className="group inline-flex items-center gap-3 bg-[#FFD600] px-8 py-4 font-display text-[12px] font-bold tracking-[0.16em] text-[#080808] transition-transform duration-300 hover:-translate-y-1">
-            GO TO MY WORKSPACE
+            {t.goToWorkspace}
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
           </button>
-          <p className="mt-4 text-[12px] text-[#777]">Frontend preview - your choices are saved locally for this demo.</p>
+          <p className="mt-4 text-[12px] text-[#777]">{t.previewNote}</p>
         </div>
       </div>
 
       <div className="lg:col-span-5">
         <div className="rounded-2xl border border-white/10 bg-[#111] p-6 sm:p-7">
-          <p className="font-display text-[9px] tracking-[0.18em] text-white/35 uppercase mb-5">Your NN BILL setup</p>
+          <p className="font-display text-[9px] tracking-[0.18em] text-white/35 uppercase mb-5">{t.yourSetup}</p>
           <div className="space-y-4">
             {[
-              { label: 'Business type', value: biz.label, done: true },
-              { label: 'Focus areas', value: picks.join(', '), done: true },
-              { label: 'Team size', value: size ? sizeLabels[size] : 'Set later', done: !!size },
-              { label: 'Workspace', value: 'Ready to explore', done: true },
+              { label: t.businessType, value: o.business[bizKey].label, done: true },
+              { label: t.focusAreas, value: picks.join(', '), done: true },
+              { label: t.teamSize, value: size ? sizeLabels[size] : t.setLater, done: !!size },
+              { label: t.workspace, value: t.readyToExplore, done: true },
             ].map((row) => (
               <div key={row.label} className="flex items-start justify-between gap-4 py-3 border-b border-white/[0.05] last:border-0 last:pb-0">
                 <div>

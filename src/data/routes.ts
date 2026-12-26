@@ -3,6 +3,7 @@
   | { name: 'early-access' }
   | { name: 'login' }
   | { name: 'register' }
+  | { name: 'language' }
   | { name: 'onboarding' }
 
 export function routeFromPath(pathname: string): Route {
@@ -10,6 +11,7 @@ export function routeFromPath(pathname: string): Route {
   if (p === '/early-access') return { name: 'early-access' }
   if (p === '/app/login' || p === '/login') return { name: 'login' }
   if (p === '/app/register' || p === '/register' || p === '/signup' || p === '/app/signup') return { name: 'register' }
+  if (p === '/app/language' || p === '/language') return { name: 'language' }
   if (p === '/app/onboarding' || p === '/onboarding') return { name: 'onboarding' }
   return { name: 'home' }
 }
