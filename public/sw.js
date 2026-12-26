@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'nn-bill-v8';
+﻿const CACHE_NAME = 'nn-bill-v9';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE = [
   '/',
@@ -21,7 +21,8 @@ const PRECACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' })));
+    await Promise.allSettled(PRECACHE.map((u) => cache.add(new Request(u, { cache: 'reload' }))));
+    await self.skipWaiting();
   })());
 });
 

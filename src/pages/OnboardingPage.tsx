@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { Logo } from '../components/Logo'
 import { goTo } from '../data/routes'
+import { saveOnboardingProfile } from '../data/appStore'
 import { copyForLanguage, type OnboardingCopy } from '../data/i18n'
 import { optionsForLanguage, type OptionLabels } from '../data/i18nOptions'
 import { getSelectedLanguage } from './LanguageSelectPage'
@@ -136,11 +137,9 @@ export function OnboardingPage() {
   }
 
   const finish = () => {
-    try {
-      sessionStorage.setItem('nn_onboard_done', '1')
-      sessionStorage.setItem('nn_onboard_profile', JSON.stringify({ biz, goals: pickedGoals, size }))
-    } catch { /* preview only */ }
-    goTo('/early-access')
+    try { sessionStorage.setItem('nn_onboard_done', '1') } catch {}
+    saveOnboardingProfile({ biz, goals: pickedGoals, size })
+    goTo('/app/business-setup', { replace: true })
   }
 
   return (

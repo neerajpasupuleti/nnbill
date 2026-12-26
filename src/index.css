@@ -22,6 +22,11 @@
   --nn-paper: #F5F5F0;
 }
 
+.nn-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
 html {
   scroll-behavior: smooth;
   overflow-x: clip;

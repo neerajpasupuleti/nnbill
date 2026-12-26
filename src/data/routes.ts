@@ -5,6 +5,8 @@
   | { name: 'register' }
   | { name: 'language' }
   | { name: 'onboarding' }
+  | { name: 'business-setup' }
+  | { name: 'dashboard' }
 
 export function routeFromPath(pathname: string): Route {
   const p = pathname.replace(/\/+$/, '') || '/'
@@ -13,6 +15,8 @@ export function routeFromPath(pathname: string): Route {
   if (p === '/app/register' || p === '/register' || p === '/signup' || p === '/app/signup') return { name: 'register' }
   if (p === '/app/language' || p === '/language') return { name: 'language' }
   if (p === '/app/onboarding' || p === '/onboarding') return { name: 'onboarding' }
+  if (p === '/app/business-setup' || p === '/business-setup') return { name: 'business-setup' }
+  if (p === '/app/dashboard' || p === '/dashboard') return { name: 'dashboard' }
   return { name: 'home' }
 }
 

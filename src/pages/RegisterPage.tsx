@@ -24,6 +24,7 @@ export function RegisterPage() {
     setStatus('loading')
     window.setTimeout(() => {
       sessionStorage.setItem('nn_onboard_name', name.trim().split(/\s+/)[0] || 'there')
+      sessionStorage.setItem('nn_onboard_email', email.trim())
       goTo('/app/language', { replace: true })
     }, 700)
   }

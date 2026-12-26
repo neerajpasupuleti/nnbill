@@ -11,6 +11,8 @@ import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { LanguageSelectPage, getSelectedLanguage } from './pages/LanguageSelectPage'
 import { OnboardingPage } from './pages/OnboardingPage'
+import { BusinessSetupPage } from './pages/BusinessSetupPage'
+import { DashboardPage } from './pages/DashboardPage'
 import { routeFromPath, type Route } from './data/routes'
 
 function RouterApp() {
@@ -31,6 +33,8 @@ function RouterApp() {
   if (route.name === 'register') return <RegisterPage />
   if (route.name === 'language') return <LanguageSelectPage />
   if (route.name === 'onboarding') return <OnboardingPage />
+  if (route.name === 'business-setup') return <BusinessSetupPage />
+  if (route.name === 'dashboard') return <DashboardPage />
   return <App />
 }
 

@@ -2,6 +2,7 @@
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { Logo } from '../components/Logo'
 import { goTo, goBack } from '../data/routes'
+import { getBusinessProfile } from '../data/appStore'
 
 export function LoginPage() {
   const [email, setEmail] = useState('')
@@ -23,7 +24,7 @@ export function LoginPage() {
       const hint = email.split('@')[0]?.split(/[._-]/)[0] || 'there'
       const pretty = hint ? hint.charAt(0).toUpperCase() + hint.slice(1) : 'there'
       sessionStorage.setItem('nn_onboard_name', pretty)
-      goTo('/app/onboarding', { replace: true })
+      goTo(getBusinessProfile() ? '/app/dashboard' : '/app/business-setup', { replace: true })
     }, 700)
   }
 
