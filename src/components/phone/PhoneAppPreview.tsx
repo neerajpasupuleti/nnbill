@@ -8,7 +8,7 @@ import { phoneDashboard as d } from '../../data/phoneMock'
 type Tab = 'home' | 'invoices' | 'products' | 'customers'
 type HomeView = 'main' | 'create' | 'addCustomer' | 'addProduct' | 'reports' | 'tx'
 
-export function PhoneAppPreview() {
+export function PhoneAppPreview({ compact = false }: { compact?: boolean }) {
   const [tab, setTab] = useState<Tab>('home')
   const [homeView, setHomeView] = useState<HomeView>('main')
   const [toast, setToast] = useState<string | null>(null)
@@ -48,15 +48,15 @@ export function PhoneAppPreview() {
   }
 
   return (
-    <div className="relative mx-auto w-[292px] sm:w-[320px] md:w-[340px]">
+    <div className={`relative mx-auto ${compact ? 'w-[272px] sm:w-[292px]' : 'w-[292px] sm:w-[320px] md:w-[340px]'}`}>
       {/* phone frame */}
-      <div className="relative rounded-[44px] bg-[#1a1a1a] p-[10px] shadow-[0_30px_90px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.08),0_0_0_6px_#0d0d0d,0_0_60px_rgba(255,214,0,0.08)]">
-        <div className="absolute left-1/2 top-[18px] z-30 h-[28px] w-[112px] -translate-x-1/2 rounded-full bg-[#0a0a0a]" />
+      <div className={`relative bg-[#1a1a1a] shadow-[0_30px_90px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.08),0_0_0_6px_#0d0d0d,0_0_60px_rgba(255,214,0,0.08)] ${compact ? 'rounded-[38px] p-[8px]' : 'rounded-[44px] p-[10px]'}`}>
+        <div className={`absolute left-1/2 z-30 -translate-x-1/2 rounded-full bg-[#0a0a0a] ${compact ? 'top-[15px] h-[24px] w-[96px]' : 'top-[18px] h-[28px] w-[112px]'}`} />
         <div className="absolute right-[-3px] top-[120px] h-[70px] w-[3px] rounded-r bg-[#2a2a2a]" />
         <div className="absolute left-[-3px] top-[100px] h-[34px] w-[3px] rounded-l bg-[#2a2a2a]" />
         <div className="absolute left-[-3px] top-[145px] h-[50px] w-[3px] rounded-l bg-[#2a2a2a]" />
 
-        <div className="relative overflow-hidden rounded-[34px] bg-[#0B0B0B] text-white h-[620px] sm:h-[660px] flex flex-col">
+        <div className={`relative overflow-hidden bg-[#0B0B0B] text-white flex flex-col ${compact ? 'rounded-[30px] h-[540px]' : 'rounded-[34px] h-[620px] sm:h-[660px]'}`}>
           {/* status bar */}
           <div className="flex items-center justify-between px-7 pt-3 pb-1 text-[10px] font-medium text-white/80 shrink-0">
             <span>9:41</span>
@@ -124,7 +124,7 @@ export function PhoneAppPreview() {
           )}
         </div>
       </div>
-      <p className="mt-5 text-center font-display text-[10px] tracking-[0.22em] text-[#A3A3A3]/70 uppercase">Interactive preview · Mock data</p>
+
     </div>
   )
 }

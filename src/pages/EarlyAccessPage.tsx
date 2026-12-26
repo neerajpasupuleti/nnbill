@@ -19,40 +19,24 @@ function useInstallAvailable() {
 }
 
 function PreviewNav({ isApp }: { isApp: boolean }) {
-  const row = [...partners, ...partners]
+  if (isApp) return null
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B0B0B]/92 backdrop-blur-md border-b border-white/10 overflow-hidden">
-      {!isApp && (
-        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
-          <button onClick={() => goTo('/')} className="flex items-center gap-3 group" aria-label="Back to NN BILL home">
-            <Logo className="h-10 sm:h-11" />
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+        <button onClick={() => goTo('/')} className="flex items-center gap-3 group" aria-label="Back to NN BILL home">
+          <Logo className="h-10 sm:h-11" />
+        </button>
+        <div className="flex items-center gap-3 sm:gap-5">
+          <button onClick={() => goTo('/')} className="hidden sm:inline font-display text-[11px] tracking-[0.16em] text-[#A3A3A3] hover:text-white transition-colors">HOME</button>
+          <button
+            onClick={() => { const el = document.getElementById('get-the-app'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
+            className="inline-flex items-center gap-2 bg-[#FFD600] px-4 sm:px-5 py-3 font-display text-[10px] sm:text-[11px] font-bold tracking-[0.14em] text-[#080808] hover:-translate-y-0.5 transition-transform"
+          >
+            GET EARLY ACCESS
+            <ArrowRight size={14} />
           </button>
-          <div className="flex items-center gap-3 sm:gap-5">
-            <button onClick={() => goTo('/')} className="hidden sm:inline font-display text-[11px] tracking-[0.16em] text-[#A3A3A3] hover:text-white transition-colors">HOME</button>
-            <button
-              onClick={() => { const el = document.getElementById('get-the-app'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
-              className="inline-flex items-center gap-2 bg-[#FFD600] px-4 sm:px-5 py-3 font-display text-[10px] sm:text-[11px] font-bold tracking-[0.14em] text-[#080808] hover:-translate-y-0.5 transition-transform"
-            >
-              GET EARLY ACCESS
-              <ArrowRight size={14} />
-            </button>
-          </div>
         </div>
-      )}
-
-      {isApp && (
-        <div className="relative h-[58px] flex items-center">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0B0B0B] to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0B0B0B] to-transparent" />
-          <div className="marquee-track items-center">
-            {row.map((partner, i) => (
-              <div key={`${partner.name}-${i}`} className="mx-2 flex h-[38px] w-[120px] shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] px-3">
-                <img src={partner.logo} alt={partner.name} className="max-h-6 w-auto max-w-full object-contain" loading="eager" />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      </div>
     </header>
   )
 }
@@ -109,16 +93,54 @@ export function EarlyAccessPage() {
   const safari = typeof window !== 'undefined' && isSafari()
 
   return (
-    <div className="bg-[#080808] text-white font-body min-h-screen overflow-x-hidden">
+    <div className={`bg-[#080808] text-white font-body overflow-x-hidden ${appView ? 'h-[100svh] overflow-hidden' : 'min-h-screen'}`}>
       <PreviewNav isApp={appView} />
 
       {/* HERO */}
-      <section className={`relative overflow-hidden grain ${appView ? 'pt-[82px] pb-8' : 'pt-[92px] sm:pt-[128px] lg:pt-[140px] pb-10 sm:pb-20 lg:pb-24'}`}>
+      <section className={`relative overflow-hidden grain ${appView ? 'h-[100svh] pt-[max(14px,env(safe-area-inset-top))] pb-[max(14px,env(safe-area-inset-bottom))]' : 'pt-[92px] sm:pt-[128px] lg:pt-[140px] pb-10 sm:pb-20 lg:pb-24'}`}>
         <div className="pointer-events-none absolute top-[-8%] right-[-10%] h-[55vw] w-[55vw] max-h-[760px] max-w-[760px] rounded-full bg-[#FFD600] opacity-[0.07] blur-[120px]" />
         <div className="pointer-events-none absolute bottom-[5%] left-[-10%] h-[30vw] w-[30vw] max-w-[420px] rounded-full bg-[#FFD600] opacity-[0.04] blur-[100px]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFD600]/30 to-transparent" />
 
-        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+        <div className={`mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 ${appView ? 'h-full' : ''}`}>
+          {appView ? (
+            <div className="relative z-10 mx-auto flex h-full w-full max-w-[420px] flex-col items-center justify-between">
+              <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: easeOut }} className="pt-2 text-center">
+                <p className="font-display text-[clamp(20px,5.8vw,30px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-white">
+                  <span className="block">Welcome to India&apos;s</span>
+                  <span className="mt-1 flex items-center justify-center gap-2">
+                    <span>Last Startup App</span>
+                    <svg aria-label="love" viewBox="0 0 24 24" className="h-[1.05em] w-[1.05em] shrink-0 fill-[#E53935]" role="img">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                  </span>
+                </p>
+              </motion.div>
+
+              <motion.div
+                id="app-preview"
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex min-h-0 w-full flex-1 items-center justify-center py-3"
+              >
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[260px] w-[260px] rounded-full bg-[#FFD600]/[0.05] blur-2xl pointer-events-none" />
+                <div className="origin-center scale-[0.8] min-[390px]:scale-[0.86] min-[430px]:scale-[0.92]">
+                  <PhoneAppPreview compact />
+                </div>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25, ease: easeOut }} className="w-full pt-1">
+                <button
+                  onClick={() => goTo('/app/register')}
+                  className="group w-full inline-flex items-center justify-center gap-3 bg-[#FFD600] px-6 py-4 font-display text-[12px] font-bold tracking-[0.16em] text-[#080808] transition-transform duration-300 active:scale-[0.99]"
+                >
+                  GET STARTED
+                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </button>
+              </motion.div>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
             <div className="hidden lg:block lg:col-span-7 relative z-10">
               <motion.p variants={fadeUp} initial="hidden" animate="show" custom={0.05} className="section-label text-[#A3A3A3] mb-8">
@@ -173,7 +195,7 @@ export function EarlyAccessPage() {
                     <span className="absolute inline-flex h-full w-full rounded-full bg-[#FFD600] opacity-60 animate-ping" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FFD600]" />
                   </span>
-                  APPLICATION PREVIEW — IN DEVELOPMENT
+                  APPLICATION PREVIEW - IN DEVELOPMENT
                 </span>
                 <span className="hidden sm:inline text-white/15">|</span>
                 <span className="font-display text-[10px] tracking-[0.2em] text-white/35">BUILT FOR EVERY BUSINESS</span>
@@ -202,6 +224,7 @@ export function EarlyAccessPage() {
               </div>
             </motion.div>
           </div>
+          )}
         </div>
       </section>
 
@@ -230,7 +253,8 @@ export function EarlyAccessPage() {
       </section>
 
       {/* GET THE APP CTA */}
-      <section id="get-the-app" className={`relative bg-[#080808] overflow-hidden ${appView ? 'pt-2 pb-8' : 'py-10 sm:py-28 lg:py-32'}`}>
+      {!appView && (
+      <section id="get-the-app" className="relative bg-[#080808] overflow-hidden py-10 sm:py-28 lg:py-32">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] max-w-[900px] aspect-square rounded-full border border-white/[0.04]" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] max-w-[560px] aspect-square rounded-full border border-[#FFD600]/[0.08]" />
@@ -309,6 +333,7 @@ export function EarlyAccessPage() {
           </div>
         </div>
       </section>
+      )}
 
       {!appView && (
         <footer className="bg-[#080808] border-t border-white/10 py-8">
