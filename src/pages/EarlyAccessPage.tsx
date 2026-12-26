@@ -147,74 +147,50 @@ export function EarlyAccessPage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.28 }}
-                    className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center"
+                    transition={{ duration: 0.25 }}
+                    className="fixed inset-0 z-[120] bg-[#080808]"
                   >
-                    <button aria-label="Close" onClick={() => setShowWelcome(false)} className="absolute inset-0 bg-black/70 backdrop-blur-[6px]" />
-                    <motion.div
-                      initial={{ y: 40, opacity: 0, scale: 0.98 }}
-                      animate={{ y: 0, opacity: 1, scale: 1 }}
-                      exit={{ y: 24, opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative w-full sm:max-w-[440px] sm:mx-5 bg-[#111111] border border-white/10 rounded-t-[28px] sm:rounded-[28px] overflow-hidden shadow-[0_24px_90px_rgba(0,0,0,0.65)]"
-                    >
-                      <div className="pointer-events-none absolute -top-24 right-[-40px] h-56 w-56 rounded-full bg-[#FFD600]/20 blur-3xl" />
-                      <div className="pointer-events-none absolute -bottom-20 -left-10 h-44 w-44 rounded-full bg-[#FFD600]/10 blur-3xl" />
-                      <div className="relative p-6 sm:p-7">
-                        <div className="flex items-center justify-between mb-5">
-                          <span className="inline-flex items-center gap-2 rounded-full border border-[#FFD600]/25 bg-[#FFD600]/[0.08] px-3 py-1.5">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#FFD600]" />
-                            <span className="font-display text-[9px] tracking-[0.18em] text-[#FFD600] uppercase">NN BILL</span>
-                          </span>
-                          <button onClick={() => setShowWelcome(false)} className="h-9 w-9 inline-flex items-center justify-center rounded-full bg-white/[0.05] text-white/60 hover:text-white">
-                            <ArrowLeft size={16} />
-                          </button>
-                        </div>
+                    <div className="pointer-events-none absolute top-[-10%] right-[-10%] h-[260px] w-[260px] rounded-full bg-[#FFD600]/10 blur-3xl" />
+                    <div className="pointer-events-none absolute bottom-[-10%] left-[-10%] h-[220px] w-[220px] rounded-full bg-[#FFD600]/[0.06] blur-3xl" />
+                    <div className="relative mx-auto flex h-full w-full max-w-[420px] flex-col px-5 pt-[max(16px,env(safe-area-inset-top))] pb-[max(20px,env(safe-area-inset-bottom))]">
+                      <div className="flex items-center justify-start">
+                        <button
+                          onClick={() => setShowWelcome(false)}
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/80"
+                          aria-label="Back"
+                        >
+                          <ArrowLeft size={18} />
+                        </button>
+                      </div>
 
-                        <p className="font-display text-[11px] tracking-[0.22em] text-[#A3A3A3] mb-3">LET&apos;S GET STARTED</p>
-                        <h3 className="font-display text-[30px] sm:text-[34px] font-bold leading-[1.05] tracking-[-0.03em] text-white">
-                          Welcome to
-                          <span className="block text-[#FFD600]">NN BILL.</span>
-                        </h3>
-                        <p className="mt-3 text-[14px] leading-[1.8] text-[#A3A3A3] max-w-[320px]">
-                          Choose how you want to continue. It only takes a moment.
-                        </p>
-
-                        <div className="mt-7 space-y-3">
-                          <button
-                            onClick={() => goTo('/app/register')}
-                            className="group w-full flex items-center gap-4 rounded-2xl bg-[#FFD600] px-4 py-4 text-left text-[#080808] transition-transform duration-200 active:scale-[0.99]"
-                          >
-                            <span className="h-11 w-11 rounded-xl bg-[#080808]/10 flex items-center justify-center shrink-0">
+                      <div className="flex flex-1 flex-col justify-center gap-4">
+                        <button
+                          onClick={() => goTo('/app/register')}
+                          className="group w-full rounded-2xl bg-[#FFD600] px-6 py-5 text-[#080808] font-display text-[15px] font-bold tracking-[0.04em] flex items-center justify-between shadow-[0_10px_30px_rgba(255,214,0,0.18)] active:scale-[0.99] transition-transform"
+                        >
+                          <span className="flex items-center gap-3">
+                            <span className="h-11 w-11 rounded-xl bg-[#080808]/10 flex items-center justify-center">
                               <UserPlus size={20} />
                             </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="block font-display text-[14px] font-bold tracking-[0.01em]">I&apos;m a new user</span>
-                              <span className="block mt-0.5 text-[12px] text-[#080808]/70">Create an account and get started</span>
-                            </span>
-                            <ArrowRight size={18} className="shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-                          </button>
+                            <span>New user</span>
+                          </span>
+                          <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                        </button>
 
-                          <button
-                            onClick={() => goTo('/app/login')}
-                            className="group w-full flex items-center gap-4 rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-4 text-left text-white hover:border-[#FFD600]/35 hover:bg-white/[0.06] transition-all duration-200 active:scale-[0.99]"
-                          >
-                            <span className="h-11 w-11 rounded-xl bg-[#FFD600]/12 text-[#FFD600] flex items-center justify-center shrink-0">
+                        <button
+                          onClick={() => goTo('/app/login')}
+                          className="group w-full rounded-2xl bg-white/[0.04] border border-white/10 px-6 py-5 text-white font-display text-[15px] font-bold tracking-[0.04em] flex items-center justify-between hover:border-[#FFD600]/35 hover:bg-white/[0.06] active:scale-[0.99] transition-all"
+                        >
+                          <span className="flex items-center gap-3">
+                            <span className="h-11 w-11 rounded-xl bg-[#FFD600]/12 text-[#FFD600] flex items-center justify-center">
                               <LogIn size={20} />
                             </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="block font-display text-[14px] font-bold tracking-[0.01em]">I&apos;m an existing user</span>
-                              <span className="block mt-0.5 text-[12px] text-[#A3A3A3]">Sign in to your account</span>
-                            </span>
-                            <ArrowRight size={18} className="shrink-0 text-white/40 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#FFD600]" />
-                          </button>
-                        </div>
-
-                        <p className="mt-6 text-center text-[11px] leading-[1.7] text-[#777]">
-                          By continuing, you agree to use NN BILL responsibly.
-                        </p>
+                            <span>Existing user</span>
+                          </span>
+                          <ArrowRight size={18} className="text-white/40 transition-transform group-hover:translate-x-1 group-hover:text-[#FFD600]" />
+                        </button>
                       </div>
-                    </motion.div>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
