@@ -126,7 +126,7 @@ export function EarlyAccessPage() {
               >
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[260px] w-[260px] rounded-full bg-[#FFD600]/[0.05] blur-2xl pointer-events-none" />
                 <div className="origin-center scale-[0.8] min-[390px]:scale-[0.86] min-[430px]:scale-[0.92]">
-                  <PhoneAppPreview compact />
+                  <PhoneAppPreview compact autoDemo />
                 </div>
               </motion.div>
 

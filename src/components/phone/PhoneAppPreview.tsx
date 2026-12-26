@@ -1,14 +1,206 @@
-﻿import { useMemo, useState } from 'react'
+﻿import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowUpRight, Bell, Plus, ShoppingBag, Users, FileText, BarChart3,
-  Home, Receipt, Package, UserCircle2, ChevronRight, TrendingUp, Clock, CheckCircle2
+  Home, Receipt, Package, UserCircle2, ChevronRight, TrendingUp, Clock, CheckCircle2, Minus
 } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { phoneDashboard as d } from '../../data/phoneMock'
 
 type Tab = 'home' | 'invoices' | 'products' | 'customers'
 type HomeView = 'main' | 'create' | 'addCustomer' | 'addProduct' | 'reports' | 'tx'
 
-export function PhoneAppPreview({ compact = false }: { compact?: boolean }) {
+type DemoPhase = 'browse' | 'review' | 'printing' | 'success'
+
+const demoProducts = [
+  { name: 'Premium Coffee Beans', price: 540 },
+  { name: 'Ceramic Mug Set', price: 899 },
+  { name: 'Organic Tea Pack', price: 320 },
+  { name: 'Chocolate Cookies', price: 250 },
+  { name: 'Filter Paper Pack', price: 180 },
+]
+
+function DemoFlow() {
+  const [phase, setPhase] = useState<DemoPhase>('browse')
+  const [added, setAdded] = useState<number[]>([])
+  const [cursor, setCursor] = useState(0)
+  const [scrollY, setScrollY] = useState(0)
+  const [billPulse, setBillPulse] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    const timers: number[] = []
+    const wait = (ms: number) => new Promise<void>((res) => { timers.push(window.setTimeout(() => { if (!cancelled) res() }, ms)) })
+
+    const run = async () => {
+      while (!cancelled) {
+        setPhase('browse'); setAdded([]); setCursor(0); setScrollY(0); setBillPulse(false)
+        await wait(900)
+        // add first product
+        setCursor(0); await wait(700)
+        setAdded([0]); await wait(900)
+        // scroll and add second
+        setScrollY(-46); setCursor(1); await wait(700)
+        setAdded([0, 1]); await wait(900)
+        // scroll and add third
+        setScrollY(-92); setCursor(2); await wait(700)
+        setAdded([0, 1, 2]); await wait(900)
+        // review
+        setPhase('review'); await wait(1600)
+        // press bill
+        setBillPulse(true); await wait(450)
+        setPhase('printing'); await wait(2200)
+        setPhase('success'); await wait(1800)
+      }
+    }
+    run()
+    return () => { cancelled = true; timers.forEach(clearTimeout) }
+  }, [])
+
+  const total = added.reduce((s, i) => s + demoProducts[i].price, 0)
+  const count = added.length
+
+  return (
+    <div className="relative h-full flex flex-col bg-[#0B0B0B]">
+      <AnimatePresence mode="wait">
+        {(phase === 'browse' || phase === 'review') && (
+          <motion.div key="main" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1 flex flex-col min-h-0">
+            <div className="px-1 pt-1 pb-2 flex items-center justify-between shrink-0">
+              <div>
+                <p className="font-display text-[15px] font-bold text-white">New Bill</p>
+                <p className="text-[9px] text-white/40">Add products to create a bill</p>
+              </div>
+              <div className="flex items-center gap-1.5 rounded-full bg-[#FFD600]/12 border border-[#FFD600]/25 px-2.5 py-1">
+                <ShoppingBag size={11} className="text-[#FFD600]" />
+                <span className="text-[10px] font-semibold text-[#FFD600]">{count}</span>
+              </div>
+            </div>
+
+            {phase === 'browse' ? (
+              <div className="flex-1 min-h-0 overflow-hidden relative">
+                <motion.div animate={{ y: scrollY }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="space-y-2">
+                  {demoProducts.map((p, i) => {
+                    const isAdded = added.includes(i)
+                    const isCursor = cursor === i && !isAdded
+                    return (
+                      <div key={p.name} className={`flex items-center justify-between rounded-xl px-3 py-2.5 border transition-colors ${isCursor ? 'bg-[#FFD600]/[0.08] border-[#FFD600]/30' : 'bg-white/[0.04] border-white/[0.06]'}`}>
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="h-9 w-9 rounded-lg bg-[#FFD600]/10 text-[#FFD600] flex items-center justify-center shrink-0"><Package size={15} /></div>
+                          <div className="min-w-0">
+                            <p className="text-[11px] text-white truncate">{p.name}</p>
+                            <p className="text-[9px] text-white/40">₹{p.price}</p>
+                          </div>
+                        </div>
+                        <div className="shrink-0 ml-2">
+                          {isAdded ? (
+                            <motion.span initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="inline-flex items-center gap-1 rounded-full bg-[#FFD600] text-[#080808] px-2 py-1 text-[9px] font-bold">
+                              <CheckCircle2 size={10} /> ADDED
+                            </motion.span>
+                          ) : (
+                            <span className={`inline-flex h-7 w-7 items-center justify-center rounded-full border ${isCursor ? 'bg-[#FFD600] text-[#080808] border-[#FFD600]' : 'border-white/15 text-white/50'}`}>
+                              <Plus size={13} />
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </motion.div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0B0B0B] to-transparent" />
+              </div>
+            ) : (
+              <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="flex-1 min-h-0 flex flex-col">
+                <p className="text-[10px] tracking-[0.14em] text-[#FFD600] font-display mb-2">REVIEW BILL</p>
+                <div className="space-y-1.5 flex-1 min-h-0">
+                  {added.map((i) => (
+                    <div key={demoProducts[i].name} className="flex items-center justify-between rounded-lg bg-white/[0.04] px-3 py-2.5">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-[9px] text-white/35 w-4">1x</span>
+                        <span className="text-[11px] text-white truncate">{demoProducts[i].name}</span>
+                      </div>
+                      <span className="text-[11px] font-semibold text-white ml-2">₹{demoProducts[i].price}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3 border-t border-white/10 pt-3 space-y-1.5">
+                  <div className="flex items-center justify-between text-[10px] text-white/45"><span>Items</span><span>{count}</span></div>
+                  <div className="flex items-center justify-between"><span className="font-display text-[12px] text-white/80">Total</span><span className="font-display text-[20px] font-bold text-[#FFD600]">₹{total.toLocaleString('en-IN')}</span></div>
+                </div>
+              </motion.div>
+            )}
+
+            <div className="shrink-0 pt-3">
+              <motion.button
+                animate={billPulse ? { scale: [1, 0.96, 1] } : { scale: 1 }}
+                transition={{ duration: 0.35 }}
+                className={`w-full rounded-xl py-3.5 font-display text-[12px] font-bold tracking-[0.14em] flex items-center justify-center gap-2 ${phase === 'review' ? 'bg-[#FFD600] text-[#080808]' : 'bg-[#FFD600]/15 text-[#FFD600]/80 border border-[#FFD600]/20'}`}
+              >
+                <Receipt size={15} />
+                {phase === 'review' ? `BILL  •  ₹${total.toLocaleString('en-IN')}` : `REVIEW BILL (${count})`}
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+
+        {phase === 'printing' && (
+          <motion.div key="printing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 z-20 bg-[#050505] flex flex-col items-center justify-center px-6 text-center">
+            <div className="relative mb-6">
+              <motion.div className="absolute -inset-6 rounded-full bg-[#FFD600]/10 blur-2xl" animate={{ opacity: [0.3, 0.7, 0.3], scale: [0.95, 1.05, 0.95] }} transition={{ duration: 1.6, repeat: Infinity }} />
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none" className="relative">
+                <motion.rect x="30" y="18" width="60" height="28" rx="2" fill="#F5F5F0"
+                  initial={{ y: 18 }} animate={{ y: [18, 34, 18] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }} />
+                <motion.g initial={{ y: 18 }} animate={{ y: [18, 34, 18] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}>
+                  <line x1="40" y1="26" x2="74" y2="26" stroke="#111" strokeWidth="2" strokeLinecap="round" />
+                  <line x1="40" y1="32" x2="68" y2="32" stroke="#999" strokeWidth="1.5" strokeLinecap="round" />
+                  <line x1="40" y1="37" x2="62" y2="37" stroke="#999" strokeWidth="1.5" strokeLinecap="round" />
+                </motion.g>
+                <rect x="22" y="46" width="76" height="40" rx="6" fill="#1A1A1A" stroke="#FFD600" strokeWidth="2" />
+                <rect x="32" y="54" width="56" height="10" rx="2" fill="#111" />
+                <motion.rect x="36" y="57" width="18" height="4" rx="1" fill="#FFD600"
+                  animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 0.9, repeat: Infinity }} />
+                <circle cx="78" cy="59" r="2.5" fill="#4ADE80" />
+                <rect x="38" y="72" width="18" height="8" rx="2" fill="#2A2A2A" />
+                <rect x="64" y="72" width="18" height="8" rx="2" fill="#2A2A2A" />
+                <motion.path d="M44 92 L44 100 L76 100 L76 92" stroke="#FFD600" strokeWidth="2" strokeLinecap="round"
+                  animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 1.2, repeat: Infinity }} />
+                <motion.rect x="40" y="96" width="40" height="10" rx="1.5" fill="#F5F5F0"
+                  animate={{ y: [0, 4, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }} />
+              </svg>
+            </div>
+            <p className="font-display text-[16px] font-bold text-white tracking-[0.01em]">Billing please wait</p>
+            <p className="mt-2 text-[11px] text-white/45">Printing your bill...</p>
+            <div className="mt-5 flex items-center gap-1.5">
+              {[0, 1, 2].map((i) => (
+                <motion.span key={i} className="h-1.5 w-1.5 rounded-full bg-[#FFD600]"
+                  animate={{ opacity: [0.2, 1, 0.2], y: [0, -3, 0] }} transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.18 }} />
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {phase === 'success' && (
+          <motion.div key="success" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 z-20 bg-[#0A7A3F] flex flex-col items-center justify-center px-6 text-center">
+            <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="relative mb-6">
+              <motion.div className="absolute -inset-5 rounded-full bg-white/10" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: [0.9, 1.15, 1], opacity: [0.2, 0.5, 0.2] }} transition={{ duration: 1.2, repeat: Infinity }} />
+              <div className="relative h-[96px] w-[96px] rounded-full bg-white flex items-center justify-center shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
+                <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                  <motion.path d="M14 27 L22 35 L38 18" stroke="#0A7A3F" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"
+                    initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.55, delay: 0.15, ease: 'easeOut' }} />
+                </svg>
+              </div>
+            </motion.div>
+            <motion.p initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.25 }} className="font-display text-[22px] font-bold text-white">Billing completed</motion.p>
+            <motion.p initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.35 }} className="mt-2 text-[12px] text-white/80">Invoice saved successfully</motion.p>
+            <motion.div initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.45 }} className="mt-6 rounded-full bg-white/15 px-4 py-2 text-[10px] font-display tracking-[0.12em] text-white">
+              TOTAL  ₹{total.toLocaleString('en-IN')}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+export function PhoneAppPreview({ compact = false, autoDemo = false }: { compact?: boolean; autoDemo?: boolean }) {
   const [tab, setTab] = useState<Tab>('home')
   const [homeView, setHomeView] = useState<HomeView>('main')
   const [toast, setToast] = useState<string | null>(null)
@@ -83,38 +275,46 @@ export function PhoneAppPreview({ compact = false }: { compact?: boolean }) {
           </div>
 
           {/* content */}
-          <div className="flex-1 overflow-y-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {tab === 'home' && homeView === 'main' && <HomeMain d={d} maxRev={maxRev} onAction={(v) => setHomeView(v)} onTx={() => setHomeView('tx')} />}
-            {tab === 'home' && homeView === 'create' && <MiniForm title="Create invoice" fields={[{label:'Client name', value:form.name, onChange:(v:string)=>setForm({...form,name:v}), placeholder:'Client name'}, {label:'Amount (₹)', value:form.amount, onChange:(v:string)=>setForm({...form,amount:v}), placeholder:'2500'}]} onBack={()=>setHomeView('main')} onSubmit={submitInvoice} submit="Create invoice" />}
-            {tab === 'home' && homeView === 'addCustomer' && <MiniForm title="Add customer" fields={[{label:'Full name', value:customerForm.name, onChange:(v:string)=>setCustomerForm({...customerForm,name:v}), placeholder:'Customer name'}, {label:'Phone (optional)', value:customerForm.phone, onChange:(v:string)=>setCustomerForm({...customerForm,phone:v}), placeholder:'+91 98765 43210'}]} onBack={()=>setHomeView('main')} onSubmit={submitCustomer} submit="Add customer" />}
-            {tab === 'home' && homeView === 'addProduct' && <MiniForm title="Add product" fields={[{label:'Product name', value:productForm.name, onChange:(v:string)=>setProductForm({...productForm,name:v}), placeholder:'Product name'}, {label:'Price (₹)', value:productForm.price, onChange:(v:string)=>setProductForm({...productForm,price:v}), placeholder:'499'}]} onBack={()=>setHomeView('main')} onSubmit={submitProduct} submit="Add product" />}
-            {tab === 'home' && homeView === 'reports' && <ReportsView d={d} maxRev={maxRev} onBack={()=>setHomeView('main')} />}
-            {tab === 'home' && homeView === 'tx' && <TxView items={d.transactions} onBack={()=>setHomeView('main')} />}
-            {tab === 'invoices' && <InvoicesView items={filteredInvoices} filter={invoiceFilter} setFilter={setInvoiceFilter} onNew={() => { goTab('home'); setHomeView('create') }} />}
-            {tab === 'products' && <ProductsView items={localProducts} onNew={() => { goTab('home'); setHomeView('addProduct') }} />}
-            {tab === 'customers' && <CustomersView items={localCustomers} onNew={() => { goTab('home'); setHomeView('addCustomer') }} />}
-          </div>
-
-          {/* bottom nav */}
-          <div className="shrink-0 border-t border-white/10 bg-[#0E0E0E] px-2 pt-2 pb-5">
-            <div className="grid grid-cols-4 gap-1">
-              {([
-                { id: 'home' as Tab, icon: Home, label: 'Home' },
-                { id: 'invoices' as Tab, icon: Receipt, label: 'Invoices' },
-                { id: 'products' as Tab, icon: Package, label: 'Products' },
-                { id: 'customers' as Tab, icon: UserCircle2, label: 'Customers' },
-              ]).map((it) => {
-                const active = tab === it.id
-                const Icon = it.icon
-                return (
-                  <button key={it.id} onClick={() => goTab(it.id)} className={`flex flex-col items-center gap-1 py-1.5 rounded-lg transition-colors ${active ? 'text-[#FFD600]' : 'text-white/35 hover:text-white/70'}`}>
-                    <Icon size={18} strokeWidth={active ? 2.2 : 1.8} />
-                    <span className="text-[9px] font-medium tracking-[0.02em]">{it.label}</span>
-                  </button>
-                )
-              })}
+          {autoDemo ? (
+            <div className="flex-1 min-h-0 px-4 pb-3 overflow-hidden">
+              <DemoFlow />
             </div>
-          </div>
+          ) : (
+            <>
+              <div className="flex-1 overflow-y-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {tab === 'home' && homeView === 'main' && <HomeMain d={d} maxRev={maxRev} onAction={(v) => setHomeView(v)} onTx={() => setHomeView('tx')} />}
+                {tab === 'home' && homeView === 'create' && <MiniForm title="Create invoice" fields={[{label:'Client name', value:form.name, onChange:(v:string)=>setForm({...form,name:v}), placeholder:'Client name'}, {label:'Amount (?)', value:form.amount, onChange:(v:string)=>setForm({...form,amount:v}), placeholder:'2500'}]} onBack={()=>setHomeView('main')} onSubmit={submitInvoice} submit="Create invoice" />}
+                {tab === 'home' && homeView === 'addCustomer' && <MiniForm title="Add customer" fields={[{label:'Full name', value:customerForm.name, onChange:(v:string)=>setCustomerForm({...customerForm,name:v}), placeholder:'Customer name'}, {label:'Phone (optional)', value:customerForm.phone, onChange:(v:string)=>setCustomerForm({...customerForm,phone:v}), placeholder:'+91 98765 43210'}]} onBack={()=>setHomeView('main')} onSubmit={submitCustomer} submit="Add customer" />}
+                {tab === 'home' && homeView === 'addProduct' && <MiniForm title="Add product" fields={[{label:'Product name', value:productForm.name, onChange:(v:string)=>setProductForm({...productForm,name:v}), placeholder:'Product name'}, {label:'Price (?)', value:productForm.price, onChange:(v:string)=>setProductForm({...productForm,price:v}), placeholder:'499'}]} onBack={()=>setHomeView('main')} onSubmit={submitProduct} submit="Add product" />}
+                {tab === 'home' && homeView === 'reports' && <ReportsView d={d} maxRev={maxRev} onBack={()=>setHomeView('main')} />}
+                {tab === 'home' && homeView === 'tx' && <TxView items={d.transactions} onBack={()=>setHomeView('main')} />}
+                {tab === 'invoices' && <InvoicesView items={filteredInvoices} filter={invoiceFilter} setFilter={setInvoiceFilter} onNew={() => { goTab('home'); setHomeView('create') }} />}
+                {tab === 'products' && <ProductsView items={localProducts} onNew={() => { goTab('home'); setHomeView('addProduct') }} />}
+                {tab === 'customers' && <CustomersView items={localCustomers} onNew={() => { goTab('home'); setHomeView('addCustomer') }} />}
+              </div>
+
+              {/* bottom nav */}
+              <div className="shrink-0 border-t border-white/10 bg-[#0E0E0E] px-2 pt-2 pb-5">
+                <div className="grid grid-cols-4 gap-1">
+                  {([
+                    { id: 'home' as Tab, icon: Home, label: 'Home' },
+                    { id: 'invoices' as Tab, icon: Receipt, label: 'Invoices' },
+                    { id: 'products' as Tab, icon: Package, label: 'Products' },
+                    { id: 'customers' as Tab, icon: UserCircle2, label: 'Customers' },
+                  ]).map((it) => {
+                    const active = tab === it.id
+                    const Icon = it.icon
+                    return (
+                      <button key={it.id} onClick={() => goTab(it.id)} className={`flex flex-col items-center gap-1 py-1.5 rounded-lg transition-colors ${active ? 'text-[#FFD600]' : 'text-white/35 hover:text-white/70'}`}>
+                        <Icon size={18} strokeWidth={active ? 2.2 : 1.8} />
+                        <span className="text-[9px] font-medium tracking-[0.02em]">{it.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            </>
+          )}
 
           {/* toast */}
           {toast && (
